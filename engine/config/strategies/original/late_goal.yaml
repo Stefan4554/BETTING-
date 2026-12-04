@@ -1,0 +1,21 @@
+# Source: "Football Strategies" row 8 (A8:D8)
+id: late_goal
+name: Late Goal
+version: "1.0.0-original"
+enabled: true
+approved: false
+stake: 10.0
+prematch:
+  history_window: 10              # PROVISIONAL: workbook gives no window; uses last 10 per team
+  min_matches_combined: 8         # B8 "8+ matches played (combined)"
+  max_ft_00_rate: 0.05            # B8 "Less than 5% of games ended 0-0 at FT" (strict <)
+  min_avg_2h_goals: 1.5           # B8 "2nd-half goal avg.: 1.5+" -> PROVISIONAL: mean total 2H goals in the teams' matches
+live:
+  entry_minute: 74                # C8 "AT 74 minutes"
+  entry_window_end: 76            # PROVISIONAL
+  any_score: true                 # C8 "any scoreline"
+  market_rule: next_goal_over     # back Over (current total + 0.5) — PROVISIONAL market mapping
+  min_odds: null                  # C8 "any odds"
+  max_odds: null
+exit:
+  mode: settle                    # D8 "No trade-out"

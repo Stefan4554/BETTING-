@@ -1,0 +1,16 @@
+# Source: "Prime System" A74:C94 ("Prime Return Strategy"). DISABLED BY DEFAULT.
+# Even when enabled this module NEVER opens a position automatically. It only raises a
+# "recovery eligible — manual decision required" alert. The engine never increases exposure to recover losses.
+id: prime_recovery
+name: TradeEZ Prime System — Recovery
+version: "1.0.0-original"
+enabled: false
+approved: false
+auto_open: false                      # hard-coded refusal in code as well
+lay_stake: 140                        # B78
+cs_stake: 60                          # B79
+reference_lay_odds: 2.60              # B84
+reference_cs_odds: 7.0                # B85
+worst_case_loss: 284                  # DERIVED: 140*(2.6-1) + 60 = 224 + 60 (B80)
+notes: >
+  Workbook F84 states final profit 90 for the lay leg; correct value at 140@2.6 / 60@7 is 140 - 60 = 80.

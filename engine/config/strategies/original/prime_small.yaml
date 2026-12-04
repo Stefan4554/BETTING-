@@ -1,0 +1,55 @@
+# Source: sheet "Prime System" (A9:F36, A55:C65), "Prime Leagues" (A7:B20)
+# The workbook says "Lay the match on the exchange (~2.6)" and "Correct Score (~6.8–7)".
+# It does NOT name the draw or 1-1 explicitly. Draw / 1-1 come from the design brief and are PROVISIONAL.
+id: prime_small
+name: TradeEZ Prime System — Small
+version: "1.0.0-original"
+enabled: true
+approved: false
+target_score: [1, 1]                  # PROVISIONAL (brief) — workbook only says "Correct Score"
+lay_market: MATCH_ODDS
+lay_selection: DRAW                   # PROVISIONAL (brief) — workbook says "Lay the match"
+reference_lay_odds: 2.60              # B11 "~2.6"
+reference_cs_odds: [6.8, 7.0]         # C11 "~6.8–7"
+entry:
+  minute: 25                          # first checkpoint row A22/A32 "25′" -> PROVISIONAL: initial entry at 25'
+  window_end: 28                      # PROVISIONAL
+  require_score: [0, 0]               # PROVISIONAL: workbook gives no score condition for entry
+  max_lay_odds: 2.80                  # PROVISIONAL tolerance around 2.6
+  min_cs_odds: 6.4                    # PROVISIONAL tolerance around 6.8–7.0
+  leagues_only: true
+checkpoints:                          # B22:B26 (lay) and B32:B35 (correct score) — stakes ADDED at each checkpoint
+  - {minute: 25, lay_stake: 70, cs_stake: 30}
+  - {minute: 35, lay_stake: 17, cs_stake: 7}
+  - {minute: 45, lay_stake: 18, cs_stake: 8}
+  - {minute: 55, lay_stake: 17, cs_stake: 7}
+  - {minute: 65, lay_stake: 18, cs_stake: 0}
+checkpoint_window: 3                  # PROVISIONAL: minutes after the checkpoint during which the add is allowed
+checkpoint_require_score: [0, 0]      # PROVISIONAL: adds only while 0-0 (workbook silent)
+max_lay_stake: 140                    # B13
+max_cs_stake: 52                      # C13
+max_combined_loss: 236                # DERIVED: 184 lay liability + 52 CS stake (workbook lists the legs separately)
+exits:
+  cs_take_profit: 15                  # C16 "cash out once profit reaches +15" -> PROVISIONAL: CS-leg cash-out value >= +15
+  cs_exit_window: [65, 75]            # C15 / B58
+  cs_exit_min_odds: 21                # C15 "odds 21–25" / B58 "around odds 21"
+  lay_exit_window: [75, 80]           # B59
+  lay_exit_fraction: 1.0              # B59 "Exit at 75–80′, at roughly half the running loss" -> PROVISIONAL: full green-up; "half" read as the expected refund, not a 50% hedge
+  hard_exit_when_target_score: false  # PROVISIONAL: if the backed score (1-1) is on at 80', hold to settlement
+  lay_stop_loss: [-85, -112]          # B15 "around -85 or -112 running loss" -> PROVISIONAL: informational trigger levels
+  hard_exit_minute: 80                # A65 "Do not trade to the very end" -> PROVISIONAL: close everything by 80'
+leagues:                              # "Prime Leagues" sheet
+  good:
+    - "Spain|Segunda División|La Liga 2|La Liga SmartBank|LaLiga Hypermotion"
+    - "Portugal|Primeira Liga|Liga NOS|Liga Portugal"
+    - "Portugal|Segunda Liga|Liga Portugal 2|Liga SABSEG"
+    - "Colombia|Primera A|Liga BetPlay"
+    - "Colombia|Primera B|Torneo BetPlay"
+    - "Argentina|Primera Nacional|Primera B Nacional"
+  mediocre:
+    - "Azerbaijan|Premyer Liqa|Premier League"
+    - "Paraguay|Primera División|Division Profesional"
+  allow_mediocre: true
+sequencing:                           # A69:A72 — informational only; never auto-escalates stakes
+  on_pass: repeat_same_stake
+  on_fail: suggest_recovery_manual    # recovery is DISABLED by default and always manual

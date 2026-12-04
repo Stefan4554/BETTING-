@@ -1,0 +1,26 @@
+# Source: Football_Trading_Strategies.xlsx, sheet "Football Strategies", row 6 (A6:D6)
+# Values marked PROVISIONAL are interpretations awaiting user approval (see docs/football/STRATEGY_AUDIT.md).
+id: fhg
+name: First Half Goal
+version: "1.0.0-original"
+enabled: true
+approved: false            # interpretations below not yet approved by the user
+stake: 10.0                # Bankroll & Staking!B12 (£10 per bet)
+prematch:
+  min_matches_combined: 10        # B6 "10 matches played (combined)" -> PROVISIONAL: home sample + away sample >= 10
+  history_window: 10              # B6 "last 10"
+  max_over25_odds: 1.89           # B6 "Over 2.5 Goals odds <= 1.89" (pre-match, best available back price)
+  min_avg_fh_goals: 1.0           # B6 "1+ goal avg. per 1st half" -> PROVISIONAL: mean total FH goals across both teams' samples
+  min_home_fh_goals: 4            # B6 "Home team: 4+ FH goals in last 10" -> PROVISIONAL: FH goals SCORED by the team
+  min_away_fh_goals: 4            # B6 "Away team: 4+ FH goals in last 10" -> PROVISIONAL: as above
+  min_avg_first_goal_minute: 15   # B6 "Avg. time of first goal: 15 min+" -> PROVISIONAL: literal (mean minute of first goal >= 15)
+live:
+  entry_minute: 15                # C6 "0-0 after 15 minutes"
+  entry_window_end: 20            # PROVISIONAL: workbook gives no latest entry minute
+  require_score: [0, 0]           # C6
+  market: FH_OVER_UNDER_05        # C6 "Back a first-half goal" -> First Half Goals Over 0.5
+  selection: OVER
+  min_odds: null                  # C6 "Any odds"
+  max_odds: null
+exit:
+  mode: settle                    # D6 "No trade-out — let it run to end of first half"

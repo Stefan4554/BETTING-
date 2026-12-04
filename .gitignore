@@ -9,3 +9,9 @@ next-env.d.ts
 coverage
 supabase/.temp
 .vercel
+
+# football engine (python)
+__pycache__/
+.pytest_cache/
+engine/*.db
+engine/.env

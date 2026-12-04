@@ -29,6 +29,8 @@ Set `NEXT_PUBLIC_DEMO_MODE=false` and add provider keys. Any provider without a 
 | [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | Vercel deployment, cron jobs, backups, production checklist |
 | [docs/API_PROVIDERS.md](docs/API_PROVIDERS.md) | Required subscriptions and credentials, costs, rate limits |
 | [docs/TESTING.md](docs/TESTING.md) | Test suites, what they cover, how to run them |
+| [engine/README.md](engine/README.md) | **Football engine** (Python, paper trading): worker, Telegram bot, API, backtests, deployment, blockers |
+| [docs/football/STRATEGY_AUDIT.md](docs/football/STRATEGY_AUDIT.md) | Football strategy workbook audit: workbook errors and rules awaiting approval |
 
 ## Scripts
 

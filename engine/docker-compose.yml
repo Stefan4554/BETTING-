@@ -1,0 +1,21 @@
+# Local development stack: Postgres + migration + API + worker. PAPER TRADING ONLY.
+services:
+  db:
+    image: postgres:16
+    environment: { POSTGRES_PASSWORD: postgres, POSTGRES_DB: bep }
+    ports: ["5432:5432"]
+    volumes:
+      - ../supabase/migrations/20261204000001_football_engine.sql:/docker-entrypoint-initdb.d/01_football.sql:ro
+    healthcheck: { test: ["CMD", "pg_isready", "-U", "postgres"], interval: 5s, retries: 10 }
+  api:
+    build: .
+    env_file: .env
+    environment: { BEP_ROLE: api, DATABASE_URL: "postgresql://postgres:postgres@db:5432/bep" }
+    ports: ["8000:8000"]
+    depends_on: { db: { condition: service_healthy } }
+  worker:
+    build: .
+    env_file: .env
+    environment: { BEP_ROLE: worker, DATABASE_URL: "postgresql://postgres:postgres@db:5432/bep" }
+    depends_on: { db: { condition: service_healthy } }
+    restart: unless-stopped

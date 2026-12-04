@@ -1,0 +1,8 @@
+[project]
+name = "betting-edge-pro-engine"
+version = "0.1.0"
+description = "Football research & PAPER-trading engine (no real-money execution)"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

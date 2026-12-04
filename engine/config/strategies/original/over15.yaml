@@ -1,0 +1,26 @@
+# Source: "Football Strategies" row 7 (A7:D7)
+id: over15
+name: Over 1.5 Goals — Split Stake
+version: "1.0.0-original"
+enabled: true
+approved: false
+stake: 10.0                       # total stake, split 50/50 (C7)
+prematch:
+  history_window: 10
+  min_home_over15: 8              # B7 "Home team: Over 1.5 Goals in 8+ games" (of last 10)
+  min_away_over15: 8              # B7
+  min_avg_goals_per_match: 3.0    # B7 "Avg. goals scored per match: 3+" -> PROVISIONAL: mean TOTAL goals in the teams' matches
+  min_matches_each: 10            # PROVISIONAL: require a full 10-match sample per team
+live:
+  market: OVER_UNDER_15
+  selection: OVER
+  tranches:
+    - {minute: 30, fraction: 0.5, require_score: [0, 0], window_end: 33}   # C7 "50% at 30 min (if 0-0)"; window PROVISIONAL
+    - {minute: 50, fraction: 0.5, require_score: [0, 0], window_end: 53}   # C7 "50% at 50 min (if still 0-0)"
+  min_odds: null
+  max_odds: null
+exit:
+  mode: trade_out
+  stop_loss_minute: 70            # D7 "exit if no goal by 70 min" -> close (lay) at executable price
+  take_profit_on_goal_before: 70  # D7 "Take profit: goal scored before 70 min" -> PROVISIONAL: green-up after first goal
+  # NOTE: workbook header says "Back-only (sportsbook style)" but this exit requires an exchange lay or a cash-out. Flagged.

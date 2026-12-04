@@ -1,0 +1,36 @@
+# EXPERIMENTAL variant (not from the workbook): Prime without checkpoint scale-in.
+# Fixed 70/30 at entry, no adds -> worst case 112 + 30 = 142 instead of 236.
+# Activate with STRATEGY_PROFILE=experimental. Compare against original in backtests only.
+id: prime_small
+name: TradeEZ Prime System — Small (fixed stake, no scale-in) [EXPERIMENTAL]
+version: "1.0.0-exp-fixed"
+enabled: true
+approved: false
+target_score: [1, 1]
+lay_market: MATCH_ODDS
+lay_selection: DRAW
+reference_lay_odds: 2.60
+reference_cs_odds: [6.8, 7.0]
+entry: {minute: 25, window_end: 28, require_score: [0, 0], max_lay_odds: 2.80, min_cs_odds: 6.4, leagues_only: true}
+checkpoints:
+  - {minute: 25, lay_stake: 70, cs_stake: 30}
+checkpoint_window: 3
+checkpoint_require_score: [0, 0]
+max_lay_stake: 70
+max_cs_stake: 30
+max_combined_loss: 142
+exits:
+  cs_take_profit: 15
+  cs_exit_window: [65, 75]
+  cs_exit_min_odds: 21
+  lay_exit_window: [75, 80]
+  lay_exit_fraction: 1.0
+  hard_exit_when_target_score: false
+  lay_stop_loss: [-85, -112]
+  hard_exit_minute: 80
+leagues:
+  good: []
+  mediocre: []
+  allow_mediocre: true
+  inherit_from_original: true
+sequencing: {on_pass: repeat_same_stake, on_fail: repeat_same_stake}
